@@ -130,4 +130,50 @@ console.log(fnp[1][0]); // Banana
 console.log(fnp[1][1]); // 200
 
 
-//Function => 
+//Function => A function is nothing but a block of code or a collection of statements written together to complete a specific task. 
+
+
+//1. Identify the duplicate code and separate the same from the actual program. 
+//2. Copy the duplicate code and add it inside the block or curly braces. 
+//3. Update unique name along with the keyword function to each and every block. 
+
+
+function launchBrowserAndLogin(browser) {
+    console.log(`Launch the ${browser} Browser`);
+    console.log("Enter the URL: https://www.uat.icici.com/");
+    console.log("Enter the username as 'Bharath' and password as 'Bharath@123'");
+    console.log("Click on the login button");
+}
+
+function logoutAndCloseBrowser() {
+    console.log("Logout from the application");
+    console.log("Close the browser");
+}
+
+function getAccountBalance() {
+    console.log("Navigate to the account balance page");
+    let accountBalance = 100000; //local variable    
+    return accountBalance;
+}
+
+function getAccountInfo() {
+    console.log("Navigate to the account balance page");
+    let accountInfo = ["Bharath", "Savings", 100000]; //local variable
+    return accountInfo;
+}
+
+
+//ES6 Datatypes (Set, Map, Date)
+
+//Set =>  Set represents a collection of unique values. 
+//Map =>  Map represents a collection of key-value pairs. 
+//Date => Date represents a specific point in time. 
+
+//Set =>  Set represents a collection of unique values. 
+let empIds = new Set();
+empIds.add(1234);
+empIds.add(1235);
+empIds.add(1236);
+empIds.add(1234);
+
+console.log(empIds);
