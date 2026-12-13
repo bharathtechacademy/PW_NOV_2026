@@ -34,3 +34,19 @@ console.log(fruits);
 //8. Find the index of a specific value within the array. 
 console.log(fruits.indexOf("Papaya"));
 console.log(fruits.indexOf("Banana"));
+
+//9. Creating a new array by extracting part of the values from the existing array 
+console.log(fruits.slice(1,3));// slice(startIndex, endIndex+1);
+
+//10. Merge two different arrays and generate a new array. 
+let veggies : string[] = ["Tomato","Potato"];
+let fruitsAndVeggies = fruits.concat(veggies);
+console.log(fruitsAndVeggies);
+
+//11. Reverse the values stored inside the array. 
+fruits.reverse();
+console.log(fruits);
+
+//12. Sort the values stored inside the array. 
+let sortedValues = fruits.sort();
+console.log(sortedValues);
