@@ -1,4 +1,7 @@
 class Employee {
+    static {
+        console.log("Static block executed (i will exeute first");
+    }
 
     //data members
     static empId: number = 1234;
