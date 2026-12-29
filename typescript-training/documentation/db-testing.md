@@ -156,3 +156,108 @@ VALUES
 INSERT INTO EMP_INFO (EMP_NAME,EMAIL,EMP_AGE,EMP_SALARY)
 VALUES
 ('Sarath', 'Sarath@test.com' , 45, 2000)
+
+--UPDATE OPERATIONS
+
+--Updating the database table name 
+--ALTER TABLE OLD_TB_NAME RENAME TO NEW_TB_NAME
+ALTER TABLE EMP_INFO RENAME TO NEW_EMP_INFO;
+
+--Query to check the database table and its data 
+SELECT * FROM NEW_EMP_INFO;
+
+--Updating the database table column name 
+--ALTER TABLE TB_NAME RENAME OLD_COL_NAME TO NEW_COL_NAME
+ALTER TABLE NEW_EMP_INFO RENAME EMAIL TO EMP_EMAIL;
+
+
+--Updating a new column to the existing database table 
+--ALTER TABLE TB_NAME ADD COL_NAME DATA_TYPE
+ALTER TABLE NEW_EMP_INFO ADD EMP_PROJ VARCHAR(30);
+
+--Deleting a existing column from the existing database table 
+--ALTER TABLE TB_NAME DROP COL_NAME 
+ALTER TABLE NEW_EMP_INFO DROP EMP_PROJ;
+
+
+--Updating the data added in the existing database tables 
+--UPDATE TB_NAME SET COL_NAME=NEW_VALUE WHERE CONDITION;
+UPDATE NEW_EMP_INFO SET EMP_AGE = 52 WHERE EMP_ID = 3; 
+
+
+--DELETE OPERATIONS 
+
+--Deleting a existing column from the existing database table 
+--ALTER TABLE TB_NAME DROP COL_NAME 
+ALTER TABLE NEW_EMP_INFO DROP EMP_PROJ;
+
+--Deleting a specific record from the table 
+--DELETE FROM TB_NAME WHERE CONDITION ;
+DELETE FROM NEW_EMP_INFO WHERE EMP_ID = 3 ;
+
+--Deleting all records from the table 
+--DELETE FROM TB_NAME ;
+--TRUNCATE TB_NAME ;
+DELETE FROM NEW_EMP_INFO;
+
+--Delete the entire database table. 
+--DROP TABLE TB_NAME
+DROP TABLE NEW_EMP_INFO;
+
+
+--Delete the entire database. 
+--DROP DATABASE DB_NAME
+DROP DATABASE employee;
+
+--READ OPERATIONS (SELECT QUERIES)
+
+--Get all the records from the database table with all the columns. 
+SELECT * FROM CATEGORY ; -- * represents all the columns , no where condition Means: without filtering any data, pull all the records. 
+
+--Get all the records from the table with specific columns only. 
+SELECT CATEGORY_ID , NAME FROM CATEGORY ;
+
+--Get specific records from a table with specific columns only. 
+--I want to get the records from category ID 1 to 10 with category ID and name columns only. 
+SELECT CATEGORY_ID , NAME FROM CATEGORY WHERE CATEGORY_ID <=10;
+SELECT CATEGORY_ID , NAME FROM CATEGORY WHERE CATEGORY_ID BETWEEN 1 AND 10;
+
+--Get specific records from the table with a specific value. 
+--Get all the records from the category table whose category name starts with A. 
+SELECT CATEGORY_ID , NAME FROM CATEGORY WHERE NAME LIKE 'A%' ;
+
+--Get all the records from the category table whose category name has the third letter as 'i' and the last letter as ''n'. 
+SELECT CATEGORY_ID , NAME FROM CATEGORY WHERE NAME LIKE '__i%n' 
+
+--Aggregate functions 
+
+--Get all the records from the payment table. 
+SELECT * FROM PAYMENT;
+
+--Get the total number of transactions completed within the payment table. 
+SELECT COUNT(*) FROM PAYMENT;
+
+--Get the total amount collected till now out of all the transactions completed. 
+SELECT SUM(AMOUNT) FROM PAYMENT;
+
+--Get the average amount collected per DVD out of all the transactions completed till now. 
+SELECT AVG(AMOUNT) FROM PAYMENT;
+
+--Get the minimum amount collected per DVD. 
+SELECT MIN(AMOUNT) FROM PAYMENT;
+
+--Get the maximum amount collected per DVD. 
+SELECT MAX(AMOUNT) FROM PAYMENT;
+
+--String functions
+
+--Get all the records from the film table. 
+SELECT * FROM FILM ;
+
+--Get all the movie names whose movie name has more than or equal to 20 characters. 
+SELECT TITLE , LENGTH(TITLE) FROM FILM WHERE  LENGTH(TITLE) >= 20;
+
+--Get all the movie names that start with either A or B, and print all those movie names in such a way that the movie name and the movie description should be printed together in the same column. 
+--Ex: Bahubali -> Story of Great King 
+
+SELECT CONCAT(TITLE , ' -> ', DESCRIPTION) AS MOVIE_DETAILS  FROM FILM WHERE TITLE LIKE 'A%'  OR TITLE LIKE 'B%' ;
